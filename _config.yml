@@ -1,6 +1,6 @@
-title: Vippy
-description: A customizable portfolio template for virtual photography
-url: https://vippy.nairdah.me
+title: Jules Le Thuaut
+description: ''
+url: https://juleslethuaut.github.io
 baseurl: ''
 remote_theme: YoussefRaafatNasry/portfolYOU
 logo: /assets/logo.png
@@ -14,7 +14,9 @@ nav_exclude:
   - pages/404.html
   - pages/index.md
 author:
-  name: Vippy
+  name: Jules Le Thuaut
+  github: juleslethuaut
+  discord: _trk
 permalink: /:categories/:title
 collections:
   projects:

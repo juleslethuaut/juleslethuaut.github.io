@@ -1,19 +1,15 @@
 {
-  "title": "Welcome to Vippy!",
-  "subtitle": "Your personal VP and website template",
-  "text": "Vippy is a template designed for building your own virtual-photography portfolio and personal website. Built with a modular architecture, it offers seamless configuration through an intuitive admin panel, allowing for deep customization to match your unique style and specific needs.\r\n\r\nThe admin dashboard also features a management system for virtual photography portfolios, utilizing Backblaze integration for image hosting.",
+  "title": "Jules Le Thuaut",
+  "subtitle": "European affairs student - Hobbyist photographer",
+  "text": "",
   "buttons": [
     {
+      "text": "Discord",
+      "link": "https://discord.com/users/200187437354450945"
+    },
+    {
       "text": "GitHub",
-      "link": "https://github.com/nairdahh/Vippy"
-    },
-    {
-      "text": "Author",
-      "link": "https://nairdah.me/"
-    },
-    {
-      "text": "Costumize",
-      "link": "http://127.0.0.1:3001/"
+      "link": "https://github.com/juleslethuaut"
     }
   ]
 }
