@@ -14,17 +14,17 @@ nav_exclude:
   - pages/404.html
   - pages/index.md
 author:
-  name: Home
+  name: Jules Le Thuaut
   github: juleslethuaut
-  discord: _trk
+  discord: users/200187437354450945
 permalink: /:categories/:title
 collections:
   projects:
     output: true
     permalink: /projects/:name
 virtual_photography:
-  show_date: true
-  show_tags: true
+  show_date: false
+  show_tags: false
 analytics:
   enabled: true
   google:
@@ -74,6 +74,6 @@ site_modules:
   - id: about
     name: About
     url: /about/
-    enabled: false
+    enabled: true
     icon: bi-person-circle
     admin_url: /vippy/about
