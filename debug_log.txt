@@ -348,3 +348,143 @@ logo: /assets/logo.png
 keywords: portfolio, photography, developer, ...
 Config saved successfully
 
+--- Request 2026-12-09T03:32:38.835Z ---
+Body keys: title, description, url, author_name, theme_color_mode, theme_color_preset, theme_color_custom, keywords, analytics_enabled, analytics_id, social_twitter, social_bluesky, social_behance, social_dribbble, social_email, social_facebook, social_github, social_gitlab, social_instagram, social_kaggle, social_linkedin, social_medium, social_soundcloud, social_spotify, social_stackoverflow, social_tumblr, social_twitch, social_vimeo, social_youtube, social_keybase, social_discord, social_kofi
+Body: {
+  "title": "Jules Le Thuaut",
+  "description": "",
+  "url": "https://juleslethuaut.github.io",
+  "author_name": "Home",
+  "theme_color_mode": "preset",
+  "theme_color_preset": "Mauve",
+  "theme_color_custom": "#cba6f7",
+  "keywords": "portfolio, photography, developer, personal site",
+  "analytics_enabled": "on",
+  "analytics_id": "",
+  "social_twitter": "",
+  "social_bluesky": "",
+  "social_behance": "",
+  "social_dribbble": "",
+  "social_email": "",
+  "social_facebook": "",
+  "social_github": "juleslethuaut",
+  "social_gitlab": "",
+  "social_instagram": "",
+  "social_kaggle": "",
+  "social_linkedin": "",
+  "social_medium": "",
+  "social_soundcloud": "",
+  "social_spotify": "",
+  "social_stackoverflow": "",
+  "social_tumblr": "",
+  "social_twitch": "",
+  "social_vimeo": "",
+  "social_youtube": "",
+  "social_keybase": "",
+  "social_discord": "_trk",
+  "social_kofi": ""
+}
+Setting theme preset: Mauve
+Updating social media...
+Removing social twitter
+Removing social bluesky
+Removing social behance
+Removing social dribbble
+Removing social email
+Removing social facebook
+Setting social github: juleslethuaut
+Removing social gitlab
+Removing social instagram
+Removing social kaggle
+Removing social linkedin
+Removing social medium
+Removing social soundcloud
+Removing social spotify
+Removing social stackoverflow
+Removing social tumblr
+Removing social twitch
+Removing social vimeo
+Removing social youtube
+Removing social keybase
+Setting social discord: _trk
+Removing social kofi
+Saving config to: C:\Users\lethu\Desktop\site\juleslethuaut.github.io\_config.yml
+New YAML content (preview): title: Jules Le Thuaut
+description: ''
+url: https://juleslethuaut.github.io
+baseurl: ''
+remote_theme: YoussefRaafatNasry/portfolYOU
+logo: /assets/logo.png
+keywords: portfolio, photography, developer, ...
+Config saved successfully
+
+--- Request 2026-12-09T03:32:59.686Z ---
+Body keys: title, description, url, author_name, theme_color_mode, theme_color_preset, theme_color_custom, keywords, analytics_enabled, analytics_id, social_twitter, social_bluesky, social_behance, social_dribbble, social_email, social_facebook, social_github, social_gitlab, social_instagram, social_kaggle, social_linkedin, social_medium, social_soundcloud, social_spotify, social_stackoverflow, social_tumblr, social_twitch, social_vimeo, social_youtube, social_keybase, social_discord, social_kofi
+Body: {
+  "title": "Jules Le Thuaut",
+  "description": "",
+  "url": "https://juleslethuaut.github.io",
+  "author_name": "Home",
+  "theme_color_mode": "preset",
+  "theme_color_preset": "Mauve",
+  "theme_color_custom": "#cba6f7",
+  "keywords": "portfolio, photography, developer, personal site",
+  "analytics_enabled": "on",
+  "analytics_id": "",
+  "social_twitter": "",
+  "social_bluesky": "",
+  "social_behance": "",
+  "social_dribbble": "",
+  "social_email": "",
+  "social_facebook": "",
+  "social_github": "juleslethuaut",
+  "social_gitlab": "",
+  "social_instagram": "",
+  "social_kaggle": "",
+  "social_linkedin": "",
+  "social_medium": "",
+  "social_soundcloud": "",
+  "social_spotify": "",
+  "social_stackoverflow": "",
+  "social_tumblr": "",
+  "social_twitch": "",
+  "social_vimeo": "",
+  "social_youtube": "",
+  "social_keybase": "",
+  "social_discord": "_trk",
+  "social_kofi": ""
+}
+Setting theme preset: Mauve
+Updating social media...
+Removing social twitter
+Removing social bluesky
+Removing social behance
+Removing social dribbble
+Removing social email
+Removing social facebook
+Setting social github: juleslethuaut
+Removing social gitlab
+Removing social instagram
+Removing social kaggle
+Removing social linkedin
+Removing social medium
+Removing social soundcloud
+Removing social spotify
+Removing social stackoverflow
+Removing social tumblr
+Removing social twitch
+Removing social vimeo
+Removing social youtube
+Removing social keybase
+Setting social discord: _trk
+Removing social kofi
+Saving config to: C:\Users\lethu\Desktop\site\juleslethuaut.github.io\_config.yml
+New YAML content (preview): title: Jules Le Thuaut
+description: ''
+url: https://juleslethuaut.github.io
+baseurl: ''
+remote_theme: YoussefRaafatNasry/portfolYOU
+logo: /assets/logo.png
+keywords: portfolio, photography, developer, ...
+Config saved successfully
+

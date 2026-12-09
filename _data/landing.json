@@ -2,14 +2,5 @@
   "title": "Jules Le Thuaut",
   "subtitle": "European affairs student - Hobbyist photographer",
   "text": "",
-  "buttons": [
-    {
-      "text": "Discord",
-      "link": "https://discord.com/users/200187437354450945"
-    },
-    {
-      "text": "GitHub",
-      "link": "https://github.com/juleslethuaut"
-    }
-  ]
+  "buttons": []
 }

@@ -14,7 +14,7 @@ nav_exclude:
   - pages/404.html
   - pages/index.md
 author:
-  name: Jules Le Thuaut
+  name: Home
   github: juleslethuaut
   discord: _trk
 permalink: /:categories/:title
@@ -62,7 +62,7 @@ site_modules:
   - id: projects
     name: Projects
     url: /projects/
-    enabled: true
+    enabled: false
     icon: bi-code-square
     admin_url: /vippy/projects
   - id: blog
@@ -74,6 +74,6 @@ site_modules:
   - id: about
     name: About
     url: /about/
-    enabled: true
+    enabled: false
     icon: bi-person-circle
     admin_url: /vippy/about
