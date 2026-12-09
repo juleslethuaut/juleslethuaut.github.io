@@ -13,8 +13,8 @@ card-offset: 50
 card-offset-x: 50
 card-zoom: 100
 banner-image: 0
-banner-offset: 50
-banner-offset-x: 50
+banner-offset: 64
+banner-offset-x: 27
 banner-zoom: 100
 ---
 
