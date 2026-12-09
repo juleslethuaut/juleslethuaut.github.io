@@ -1244,7 +1244,7 @@ app.post('/settings/site-config', async (req, res) => {
     }
 });
 
-app.listen(PORT, () => {
+app.listen(PORT, '127.0.0.1', () => {
     console.log(`\n🎮 Virtual Photography Admin Panel`);
     console.log(`   Running at: http://localhost:${PORT}/vippy`);
     console.log(`   B2 Bucket: ${b2Config.bucket_name}`);
