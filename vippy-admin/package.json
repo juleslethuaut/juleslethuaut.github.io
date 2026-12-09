@@ -1,7 +1,7 @@
 {
   "name": "vippy-admin",
   "version": "1.0.0",
-  "description": "Admin panel for managing virtual photography albums",
+  "description": "Admin panel for managing photography albums",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

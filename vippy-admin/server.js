@@ -18,7 +18,7 @@ const CONFIG_PATH = path.join(ROOT_DIR, '_config.yml');
 const POSTS_DIR = path.join(ROOT_DIR, '_posts');
 const PROJECTS_DIR = path.join(ROOT_DIR, '_projects');
 const ABOUT_PATH = path.join(ROOT_DIR, 'pages', 'about.md');
-const DATA_DIR = path.join(ROOT_DIR, '_data', 'virtual-photography');
+const DATA_DIR = path.join(ROOT_DIR, '_data', 'photography');
 const B2_CONFIG_PATH = path.join(__dirname, '.b2-config.json');
 const SOCIAL_MEDIA_PATH = path.join(ROOT_DIR, '_data', 'social-media.yml');
 const ALBUM_ORDER_PATH = path.join(DATA_DIR, '_album-order.json');
@@ -259,7 +259,7 @@ async function getAlbums() {
             return {
                 slug,
                 title: frontMatter.title || slug,
-                description: frontMatter.description || 'Virtual Photography',
+                description: frontMatter.description || 'Photography',
                 developer: frontMatter.developer || '',
                 date: frontMatter.date || '',
                 tags,
@@ -322,9 +322,9 @@ function generatePostMarkdown(data) {
         layout: 'post',
         date: data.date || new Date().toISOString().split('T')[0],
         title: data.title || '',
-        description: data.description || 'Virtual Photography',
+        description: data.description || 'Photography',
         developer: data.developer || '',
-        categories: ['virtual-photography'],
+        categories: ['photography'],
         tags: data.tags || [],
         slug: data.slug,
         'card-image': data.cardImage || 0,
@@ -561,7 +561,7 @@ async function getBlogPosts() {
 
             // Skip if it's a VP post
             const categories = Array.isArray(data.categories) ? data.categories : (data.categories || '').toString().split(',').map(c => c.trim());
-            if (categories.includes('virtual-photography')) return null;
+            if (categories.includes('photography')) return null;
 
             return {
                 filename: file,
@@ -1227,12 +1227,12 @@ app.post('/settings/site-config', async (req, res) => {
         if (author_twitter !== undefined) currentConfig.author.twitter = author_twitter;
         if (author_bluesky !== undefined) currentConfig.author.bluesky = author_bluesky;
 
-        // Update Virtual Photography Settings
-        if (!currentConfig.virtual_photography) currentConfig.virtual_photography = {};
+        // Update Photography Settings
+        if (!currentConfig.photography) currentConfig.photography = {};
         // Checkboxes often send 'on' or nothing, or true/false if JSON. 
         // We will handle boolean values if sent as JSON or string 'true'/'false'/'on'
-        if (vp_show_date !== undefined) currentConfig.virtual_photography.show_date = (vp_show_date === true || vp_show_date === 'true' || vp_show_date === 'on');
-        if (vp_show_tags !== undefined) currentConfig.virtual_photography.show_tags = (vp_show_tags === true || vp_show_tags === 'true' || vp_show_tags === 'on');
+        if (vp_show_date !== undefined) currentConfig.photography.show_date = (vp_show_date === true || vp_show_date === 'true' || vp_show_date === 'on');
+        if (vp_show_tags !== undefined) currentConfig.photography.show_tags = (vp_show_tags === true || vp_show_tags === 'true' || vp_show_tags === 'on');
 
         const newYaml = yaml.dump(currentConfig);
         await fs.writeFile(CONFIG_PATH, newYaml, 'utf8');
@@ -1245,7 +1245,7 @@ app.post('/settings/site-config', async (req, res) => {
 });
 
 app.listen(PORT, '127.0.0.1', () => {
-    console.log(`\n🎮 Virtual Photography Admin Panel`);
+    console.log(`\nPhotography Admin Panel`);
     console.log(`   Running at: http://localhost:${PORT}/vippy`);
     console.log(`   B2 Bucket: ${b2Config.bucket_name}`);
     console.log(`   CDN: ${b2Config.cdn_domain || 'Not configured'}\n`);

@@ -3,9 +3,9 @@ layout: page-grid
 ---
 
 {% if page.banner-image %}
-    {% assign banner-pic = site.data.virtual-photography[page.slug][page.banner-image] %}
+    {% assign banner-pic = site.data.photography[page.slug][page.banner-image] %}
 {% else %}
-    {% assign banner-pic = site.data.virtual-photography[page.slug][page.card-image] %}
+    {% assign banner-pic = site.data.photography[page.slug][page.card-image] %}
 {% endif %}
 
 {% assign banner_url = banner-pic.url %}
@@ -96,7 +96,7 @@ layout: page-grid
 <script type="text/javascript" src="/assets/js/pig.js"></script>
 <script type="text/javascript">
     var imageData = [
-    {% for image in site.data.virtual-photography[page.slug] %}
+    {% for image in site.data.photography[page.slug] %}
         {
             "thumbnail": "{{ image.thumb }}",
             "image1080": "{{ image.url }}",
@@ -132,7 +132,7 @@ layout: page-grid
     }
     }).enable();
 
-    // Initialize Fancybox for virtual photography
+    // Initialize Fancybox for photography
     setTimeout(function() {
         var links = document.querySelectorAll('.vp-photo-link');
         links.forEach(function(link) {

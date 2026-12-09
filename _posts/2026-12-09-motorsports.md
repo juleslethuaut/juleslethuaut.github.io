@@ -2,10 +2,10 @@
 layout: post
 date: '2026-12-09'
 title: Motorsports
-description: Virtual Photography
+description: Photography
 developer: ''
 categories:
-  - virtual-photography
+  - photography
 tags: []
 slug: motorsports
 card-image: 0

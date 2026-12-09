@@ -22,7 +22,7 @@ collections:
   projects:
     output: true
     permalink: /projects/:name
-virtual_photography:
+photography:
   show_date: false
   show_tags: false
 analytics:
@@ -53,9 +53,9 @@ exclude:
   - REFERENCE/
   - .b2-config.json
 site_modules:
-  - id: virtual_photography
-    name: Virtual Photography
-    url: /virtual-photography/
+  - id: photography
+    name: Photography
+    url: /photography/
     enabled: true
     icon: bi-camera
     admin_url: /vippy/vp

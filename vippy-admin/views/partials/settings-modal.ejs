@@ -16,7 +16,7 @@
                 }
             </style>
             <div class="modal-header border-secondary">
-                <h5 class="modal-title"><i class="bi bi-gear-fill me-2"></i>Virtual Photography Settings</h5>
+                <h5 class="modal-title"><i class="bi bi-gear-fill me-2"></i>Photography Settings</h5>
                 <button type="button" class="btn-close btn-close-custom" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
@@ -28,7 +28,7 @@
                         <button class="nav-link active" id="storage-tab" data-bs-toggle="tab" data-bs-target="#storage-pane" type="button" role="tab">Storage (Backblaze)</button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" id="vp-tab" data-bs-toggle="tab" data-bs-target="#vp-pane" type="button" role="tab">Virtual Photography</button>
+                        <button class="nav-link" id="vp-tab" data-bs-toggle="tab" data-bs-target="#vp-pane" type="button" role="tab">Photography</button>
                     </li>
                 </ul>
 
@@ -71,7 +71,7 @@
                         </form>
                     </div>
 
-                    <!-- Virtual Photography Tab -->
+                    <!-- Photography Tab -->
                     <div class="tab-pane fade" id="vp-pane" role="tabpanel">
                         <form id="vpSettingsForm">
                             <div class="row g-3">
@@ -151,10 +151,10 @@
                 const response = await fetch('/settings/site-config');
                 const siteConfig = await response.json();
 
-                // Virtual Photography
-                if (siteConfig.virtual_photography) {
-                    document.getElementById('vp_show_date').checked = siteConfig.virtual_photography.show_date === true;
-                    document.getElementById('vp_show_tags').checked = siteConfig.virtual_photography.show_tags === true;
+                // Photography
+                if (siteConfig.photography) {
+                    document.getElementById('vp_show_date').checked = siteConfig.photography.show_date === true;
+                    document.getElementById('vp_show_tags').checked = siteConfig.photography.show_tags === true;
                 }
             } catch (err) {
                 console.error('Error fetching site config:', err);

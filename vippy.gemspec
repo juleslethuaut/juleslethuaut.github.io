@@ -3,7 +3,7 @@ Gem::Specification.new do |spec|
   spec.version                 = "1"
   spec.authors                 = ["nairdah"]
 
-  spec.summary                 = "A virtual photography portfolio and personal website template"
+  spec.summary                 = "A photography portfolio and personal website template"
   spec.homepage                = "https://github.com/nairdahh/Vippy"
   spec.license                 = "MIT"
 
