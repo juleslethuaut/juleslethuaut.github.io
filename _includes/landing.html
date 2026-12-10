@@ -1,9 +1,24 @@
+<style>
+  body {
+    background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0)),
+                url("{{ '/assets/images/landing-bg.jpg' | relative_url }}")
+                center / cover no-repeat fixed !important;
+  }
+    #theme-toggler { display: none; }
+
+  .text-themed,
+  .text-muted,
+  .navbar-themed .navbar-brand,
+  .navbar-themed .navbar-nav .nav-link {
+    color: #fff !important;
+  }
+</style>
 <div class="flex-shrink-0 container mt-5 markdown-body">
   <!-- Top Section: Hero (Title/Subtitle Left, Avatar Right) -->
   <div class="row align-items-center p-4">
     
     <!-- Text Column (Left) -->
-    <div class="col-lg-8 col-md-7 order-2 order-md-1 text-start">
+    <div class="col-12 text-start">
       <div class="text-themed mb-4">
         {% if site.data.landing.title %}
           <div class="landing-title h1 font-weight-bold">
@@ -16,16 +31,6 @@
             <h2 class="h4 fw-light text-muted mb-4">{{ site.data.landing.subtitle }}</h2>
           </div>
         {% endif %}
-      </div>
-    </div>
-
-    <!-- Avatar Column (Right) -->
-    <div class="col-lg-4 col-md-5 order-1 order-md-2 mb-4 mb-md-0">
-      <div id="container" class="my-2 ms-auto" style="max-width: 220px;">
-        <div id="dummy"></div>
-        <div id="element">
-          <img src="{{ site.author.image | default: site.logo }}" alt="{{ site.title }}" class="circle-image wow animated zoomIn" data-wow-delay=".1s">
-        </div>
       </div>
     </div>
 
