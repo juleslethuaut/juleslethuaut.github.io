@@ -182,25 +182,53 @@ async function uploadToB2(fileName, fileBuffer, contentType) {
     return response.data;
 }
 
-// Helper: Delete file from B2
-async function deleteFromB2(fileName) {
+// Hide a file in B2 without permanently deleting its data
+async function hideFromB2(fileName) {
     await authorizeB2();
 
-    const files = await b2.listFileVersions({
-        bucketId: b2BucketId,
-        prefix: fileName,
-        maxFileCount: 1
-    });
+    const safeName = String(fileName || '').replace(/^\/+/, '');
 
-    if (files.data.files.length > 0) {
-        const file = files.data.files[0];
-        await b2.deleteFileVersion({
-            fileId: file.fileId,
-            fileName: file.fileName
-        });
-        return true;
+    if (!safeName) {
+        throw new Error('Empty filename passed to hideFromB2');
     }
-    return false;
+
+    try {
+        const response = await b2.hideFile({
+            bucketId: b2BucketId,
+            fileName: safeName
+        });
+
+        console.log(`[B2] Hidden: ${safeName}`);
+        return response.data;
+
+    } catch (err) {
+        const b2Error = err.response?.data || {};
+        const code = b2Error.code;
+        const message = b2Error.message || err.message;
+
+        // Nothing to do if the file is already hidden or absent.
+        if (
+            code === 'already_hidden' ||
+            code === 'no_such_file' ||
+            code === 'not_found' ||
+            err.response?.status === 404
+        ) {
+            console.log(`[B2] Already hidden or absent: ${safeName}`);
+            return null;
+        }
+
+        console.error('[B2] Hide operation failed:', {
+            fileName: safeName,
+            status: err.response?.status,
+            code,
+            message,
+            response: b2Error
+        });
+
+        throw new Error(
+            `Backblaze error for "${safeName}": ${code || 'unknown'} - ${message}`
+        );
+    }
 }
 
 // Helper: Get CDN URL
@@ -218,6 +246,20 @@ function getCdnUrl(filePath) {
         : 'https://f003.backblazeb2.com';
 
     return `${baseDownloadUrl}/file/${b2Config.bucket_name}/${filePath}`;
+}
+
+// Size of the lightbox version (long edge, in px). Raise it for more zoom detail, lower it for lighter files.
+const LARGE_SIZE = 2560;
+
+// Resize + upload the "large" version used by the lightbox, returns its public URL
+async function uploadLarge(buffer, slug, uniqueId) {
+    const largeBuffer = await sharp(buffer)
+        .resize({ width: LARGE_SIZE, height: LARGE_SIZE, fit: 'inside', withoutEnlargement: true })
+        .webp({ quality: 85 })
+        .toBuffer();
+    const largeFileName = `${slug}/large/${uniqueId}.webp`;
+    await uploadToB2(largeFileName, largeBuffer, 'image/webp');
+    return getCdnUrl(largeFileName);
 }
 
 // Helper: Read all albums (Now Async)
@@ -243,6 +285,7 @@ async function getAlbums() {
                 images = rawImages.map(img => ({
                     url: img.url || img['imageFull-link'] || '',
                     thumb: img.thumb || img['thumbnail-link'] || '',
+                    large: img.large || '',
                     aspectRatio: parseFloat(img.aspectRatio || img['aspect-ratio'] || 1.5),
                     width: img.width || 0,
                     height: img.height || 0
@@ -835,10 +878,12 @@ app.post('/vippy/vp/create', upload.array('images', 100), async (req, res) => {
 
             const thumbFileName = `${slug}/thumb/${uniqueId}.webp`;
             await uploadToB2(thumbFileName, thumbBuffer, 'image/webp');
+            const largeUrl = await uploadLarge(file.buffer, slug, uniqueId);
 
             images.push({
                 url: getCdnUrl(originalFileName),
                 thumb: getCdnUrl(thumbFileName),
+                large: largeUrl,
                 aspectRatio,
                 width: metadata.width,
                 height: metadata.height
@@ -944,10 +989,12 @@ app.post('/vippy/vp/add-images/:slug', upload.array('images', 100), async (req, 
                 .toBuffer();
             const thumbFileName = `${album.slug}/thumb/${uniqueId}.webp`;
             await uploadToB2(thumbFileName, thumbBuffer, 'image/webp');
+            const largeUrl = await uploadLarge(file.buffer, album.slug, uniqueId);
 
             images.push({
                 url: getCdnUrl(originalFileName),
                 thumb: getCdnUrl(thumbFileName),
+                large: largeUrl,
                 aspectRatio,
                 width: metadata.width,
                 height: metadata.height
@@ -976,11 +1023,10 @@ app.post('/vippy/vp/delete-image/:slug/:index', async (req, res) => {
         const originalFile = urlPath.split('/').slice(-2).join('/');
         const thumbFile = thumbPath.split('/').slice(-3).join('/');
 
-        try {
-            await deleteFromB2(originalFile);
-            await deleteFromB2(thumbFile);
-        } catch (e) {
-            console.error('Error deleting from B2:', e.message);
+        await hideFromB2(originalFile);
+        await hideFromB2(thumbFile);
+        if (image.large) {
+            await hideFromB2(new URL(image.large).pathname.split('/').slice(-3).join('/'));
         }
 
         let newCardImage = album.cardImage || 0;
@@ -1016,15 +1062,15 @@ app.post('/vippy/vp/delete/:slug', async (req, res) => {
         if (!album) return res.status(404).json({ error: 'Album not found' });
 
         for (const image of album.images) {
-            try {
-                const urlPath = new URL(image.url).pathname;
-                const thumbPath = new URL(image.thumb).pathname;
-                const originalFile = urlPath.split('/').slice(-2).join('/');
-                const thumbFile = thumbPath.split('/').slice(-3).join('/');
-                await deleteFromB2(originalFile);
-                await deleteFromB2(thumbFile);
-            } catch (e) {
-                console.error('Error deleting file from B2:', e.message);
+            const urlPath = new URL(image.url).pathname;
+            const thumbPath = new URL(image.thumb).pathname;
+            const originalFile = urlPath.split('/').slice(-2).join('/');
+            const thumbFile = thumbPath.split('/').slice(-3).join('/');
+
+            await hideFromB2(originalFile);
+            await hideFromB2(thumbFile);
+            if (image.large) {
+                await hideFromB2(new URL(image.large).pathname.split('/').slice(-3).join('/'));
             }
         }
 

@@ -4,10 +4,9 @@ title: About
 permalink: /about/
 weight: 2
 ---
-# Hello, I'm Jules 
+# Thank you for visiting
 
-Thank you for visiting.
-I am a French student and have been photographing my surroundings for about a decade, often bringing my camera wherever I go.
+My name is Jules. I am a French student and I have been photographing my surroundings for about a decade, often bringing my camera wherever I go.
 Hopefully, this short portfolio will be evocative of my passion for the medium.
 
 

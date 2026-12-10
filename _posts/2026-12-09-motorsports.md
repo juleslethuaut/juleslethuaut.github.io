@@ -1,19 +1,19 @@
 ---
 layout: post
 date: '2026-12-09'
-title: Motorsports
+title: Automotive
 description: Photography
 developer: ''
 categories:
   - photography
 tags: []
 slug: motorsports
-card-image: 1
-card-offset: 50
-card-offset-x: 50
+card-image: 0
+card-offset: 55
+card-offset-x: 80
 card-zoom: 100
-banner-image: 1
-banner-offset: 64
+banner-image: 6
+banner-offset: 38
 banner-offset-x: 27
 banner-zoom: 100
 ---

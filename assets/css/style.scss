@@ -98,7 +98,7 @@
   .nav-link:hover,
   .navbar-brand:hover {
     background-image: radial-gradient(
-      circle 50px at var(--mx, 50%) var(--my, 50%),
+      circle 35px at var(--mx, 50%) var(--my, 50%),
       rgba($primary, .55),
       rgba($primary, .15) 60%,
       transparent 100%
@@ -121,3 +121,22 @@
 }
 [data-theme="light"] .navbar-themed .navbar-brand:not(.active) { color: #6c6f85; }
 [data-theme="dark"]  .navbar-themed .navbar-brand:not(.active) { color: #a6adc8; }
+// Navbar scaled to 80%
+.navbar-themed {
+  margin-top: .4rem;
+  padding: .36rem .88rem;
+
+  @media (min-width: 992px) {
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .navbar-brand,
+  .nav-link {
+    font-size: .8rem;
+  }
+
+  .navbar-brand { padding: .32rem .72rem; }
+  .nav-link     { padding: .32rem .72rem !important; }
+}

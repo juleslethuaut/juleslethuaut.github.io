@@ -1,5 +1,5 @@
 <meta name="referrer" content="no-referrer">
-<div class="row adjspace">
+<div id="vp-albums" class="vp-justified adjspace" style="display:flex; flex-wrap:wrap; gap:8px; width:min(1081px, calc(100% - 8vw)); margin-left:auto; margin-right:auto;">
 
   {%- comment -%} Get album order from _data/photography/_album-order.json {%- endcomment -%}
   {%- assign album_order = site.data.photography._album-order -%}
@@ -37,3 +37,94 @@
   {%- endif -%}
 
 </div>
+<style>
+  .vp-justified {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;                 /* keep in sync with GAP in the script */
+  }
+  /* no-JS fallback: roughly justified via flex-grow */
+  .vp-album {
+    flex: 1 1 calc(var(--ar) * 260px);
+    aspect-ratio: var(--ar);
+    min-width: 0;
+  }
+  .vp-album .vp.card {
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+  }
+  .vp-album .vp.card img.card-img-top {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;        /* ratio already matches, so crop is negligible */
+    display: block;
+  }
+</style>
+
+<script>
+(function () {
+  var box = document.getElementById('vp-albums');
+  if (!box) return;
+  var items = Array.prototype.slice.call(box.querySelectorAll('.vp-album'));
+  if (!items.length) return;
+
+  var GAP = 8;               // px between albums
+  var lastWidth = 0;
+
+  function cost(h, T) { var d = (h - T) / T; return d * d; }
+
+  function layout() {
+    var W = box.clientWidth;
+    if (!W || W === lastWidth) return;
+    lastWidth = W;
+
+    var maxPer = W >= 900 ? 3 : (W >= 480 ? 2 : 1);   // albums per row, max
+    var T = (W / maxPer) * 0.75;                       // target row height
+    var ar = items.map(function (el) { return parseFloat(el.dataset.ar) || 1.5; });
+    var n = items.length;
+
+    // Best split into rows of 1..maxPer, keeping album order
+    var best = [0], cut = [0];
+    for (var i = 1; i <= n; i++) {
+      best[i] = Infinity;
+      var sum = 0;
+      for (var k = 1; k <= Math.min(maxPer, i); k++) {
+        sum += ar[i - k];
+        var h = (W - GAP * (k - 1)) / sum;
+        var c = best[i - k] + cost(h, T);
+        if (c < best[i]) { best[i] = c; cut[i] = i - k; }
+      }
+    }
+    var rows = [], end = n;
+    while (end > 0) { rows.unshift([cut[end], end]); end = cut[end]; }
+
+    rows.forEach(function (r, idx) {
+      var s = r[0], e = r[1], k = e - s, sum = 0, j;
+      for (j = s; j < e; j++) sum += ar[j];
+      var h = (W - GAP * (k - 1)) / sum;
+      var justify = true;
+
+      // a short last row must not blow up to a huge height: keep target height, left-aligned
+      if (idx === rows.length - 1 && maxPer > 1 && h > T * 1.25) { h = T; justify = false; }
+
+      var used = 0;
+      for (j = s; j < e; j++) {
+        var w = Math.floor(ar[j] * h);
+        if (justify && j === e - 1) w = W - GAP * (k - 1) - used;  // absorb rounding
+        used += w;
+        var el = items[j];
+        el.style.flex = '0 0 auto';
+        el.style.aspectRatio = 'auto';
+        el.style.width = w + 'px';
+        el.style.height = h.toFixed(2) + 'px';
+      }
+    });
+  }
+
+  layout();
+  if (window.ResizeObserver) new ResizeObserver(layout).observe(box);
+  else window.addEventListener('resize', layout);
+})();
+</script>

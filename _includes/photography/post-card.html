@@ -30,92 +30,72 @@
     --card-title-light: #dce0e8;
     --card-title-dark: #cdd6f4;
   }
-
-  [data-theme='light'] {
-    --card-title-color: var(--card-title-light);
-  }
-
-  [data-theme='dark'] {
-    --card-title-color: var(--card-title-dark);
-  }
-
-  .card-title {
-    color: var(--card-title-color);
-    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
-    margin: 0;
-    position: relative;
-    z-index: 3;
-    font-weight: 600; 
-  }
+  [data-theme='light'] { --card-title-color: var(--card-title-light); }
+  [data-theme='dark']  { --card-title-color: var(--card-title-dark); }
 
   .vp.card {
-    border-radius: 12px;
+    border-radius: 0;
     border: none !important;
     overflow: hidden;
-    background-color: transparent !important; /* Prevent white background bleed */
+    background-color: transparent !important;
     transition: transform 0.3s ease;
-    transform: translateZ(0); /* Fix sub-pixel rendering artifacts */
-    -webkit-mask-image: -webkit-radial-gradient(white, black); /* Force clipping in WebKit */
-    backface-visibility: hidden; /* Fix rendering artifacts */
+    transform: translateZ(0);
+    backface-visibility: hidden;
   }
 
-  .vp.card img {
-    border-radius: 0 !important; /* Let parent clip the image */
-  }
-
-  .vp.card:hover {
-    transform: translateY(-5px);
-  }
+  .vp.card img { border-radius: 0 !important; }
+  .vp.card:hover,
+  .vp.card:hover:not(.post) { transform: translateZ(0); }
 
   .card-img-overlay {
-    /* border-radius removed to avoid double clipping artifacts */
-    object-fit: cover;
-    overflow: hidden;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
     align-items: flex-start;
+    overflow: hidden;
     padding: 1.5rem;
   }
 
-  /* Gradient Layer - Top, Black Default */
-  .card-img-overlay::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 70%; /* Gradient depth */
-    background: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.5) 40%, transparent 100%);
-    pointer-events: none;
-    z-index: 1;
-    transition: opacity 0.4s ease;
-    opacity: 1;
+  /* title, tags and date: hidden until hover, no bold */
+  .card-title {
+    color: var(--card-title-color);
+    text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+    margin: 0;
+    position: relative;
+    z-index: 3;
+    font-weight: 400;
+  }
+  .card-title,
+  .card-meta,
+  .card-date {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .vp.card:hover .card-title,
+  .vp.card:hover .card-meta,
+  .vp.card:hover .card-date { opacity: 1; }
+
+  /* touch screens have no hover, so always show the title there */
+  @media (hover: none) {
+    .card-title, .card-meta, .card-date { opacity: 1; }
   }
 
-  /* Gradient Layer - Hover, Primary */
+  /* soft coloured tint on hover (delete this block if you don't want it) */
   .card-img-overlay::after {
     content: "";
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
-    height: 70%; /* Gradient depth */
+    height: 70%;
     background: linear-gradient(to bottom, rgba(var(--primary-rgb), 0.25) 0%, rgba(var(--primary-rgb), 0.1) 40%, transparent 100%);
     pointer-events: none;
     z-index: 1;
     transition: opacity 0.4s ease;
     opacity: 0;
   }
+  .vp.card:hover .card-img-overlay::after { opacity: 1; }
 
-  .vp.card:hover .card-img-overlay::after {
-    opacity: 1;
-  }
-  
-  .vp.card:hover .card-img-overlay::before {
-    opacity: 0;
-  }
-  
   .card-meta {
     z-index: 3;
     position: relative;
@@ -124,21 +104,18 @@
     flex-wrap: wrap;
     gap: 0.25rem;
   }
-  
   .card-meta .badge {
     font-weight: 500;
-    opacity: 0.9;
     background-color: #2c2d3d;
   }
-
 </style>
 
 {%- assign card_data = site.data.photography[post.slug][post.card-image] -%}
 {%- assign card_url = card_data.url -%}
 
-<div class="col-lg-4 col-md-6 col-sm-12 my-3 wow animated fadeIn" data-wow-delay=".15s">
+<div class="vp-album wow animated fadeIn" data-wow-delay=".15s" data-ar="{{ card_data.aspectRatio | default: 1.5 }}" style="--ar: {{ card_data.aspectRatio | default: 1.5 }};">
   <a href="{{ post_url }}" class="vp card text-themed" {%- if post.external_url and site.open_new_tab -%} target="_blank" {%- endif -%} style="overflow: hidden;">
-    <img loading="lazy" src="{{ card_url }}" alt="{{ post.title }}" class="card-img-top" data-offset-x="{{ post.card-offset-x | default: 50 }}" data-offset-y="{{ post.card-offset | default: 50 }}" data-zoom="{{ post.card-zoom | default: 100 | divided_by: 100.0 }}" style="height: 550px; object-fit: cover; width: 100%;">
+    <img loading="lazy" src="{{ card_url }}" alt="{{ post.title }}" class="card-img-top">
     <div class="card-img-overlay">
       <h3 class="card-title">{{ post.title }}</h3>
       
@@ -158,19 +135,4 @@
       
     </div>
   </a>
-  <script>
-    (function(){
-      var imgs = document.querySelectorAll('.vp.card .card-img-top');
-      imgs.forEach(function(img){
-        var ox = img.getAttribute('data-offset-x') || '50';
-        var oy = img.getAttribute('data-offset-y') || '50';
-        var zoom = parseFloat(img.getAttribute('data-zoom') || '1');
-        // Slightly increase scale to cover sub-pixel anti-aliasing artifacts at corners
-        var scale = zoom * 1.01;
-        img.style.objectPosition = ox + '% ' + oy + '%';
-        img.style.transform = 'scale(' + scale + ')';
-        img.style.transformOrigin = ox + '% ' + oy + '%';
-      });
-    })();
-  </script>
 </div>
