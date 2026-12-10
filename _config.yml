@@ -28,7 +28,7 @@ photography:
 analytics:
   enabled: true
   google:
-    tracking_id: ''
+    tracking_id: 'G-S2957RZN74'
 defaults:
   - scope:
       path: ''
