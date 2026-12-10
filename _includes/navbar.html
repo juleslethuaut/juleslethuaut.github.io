@@ -1,6 +1,6 @@
 <nav class="navbar navbar-expand-lg navbar-themed">
 
-  <a class="navbar-brand" href="{{ site.baseurl }}/"><h5><b>Home</b></h5></a>
+<a class="navbar-brand{% if page.url == '/' %} active{% endif %}" href="{{ site.baseurl }}/">Home</a>
 
   <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
     <i class="fas fa-1x fa-bars text-themed"></i>
@@ -37,3 +37,12 @@
   </div>
 
 </nav>
+<script>
+  document.querySelectorAll('.navbar-themed .nav-link, .navbar-themed .navbar-brand').forEach(el => {
+    el.addEventListener('mousemove', e => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+</script>
