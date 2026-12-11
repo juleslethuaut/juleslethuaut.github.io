@@ -2,75 +2,15 @@
 layout: page-grid
 ---
 
-{% if page.banner-image %}
-    {% assign banner-pic = site.data.photography[page.slug][page.banner-image] %}
-{% else %}
-    {% assign banner-pic = site.data.photography[page.slug][page.card-image] %}
-{% endif %}
-
-{% assign banner_url = banner-pic.url %}
 
 <meta name="referrer" content="no-referrer">
 <style>
-    .image-gallery {overflow: auto; margin-left: -1%!important;}
-    .image-gallery a {float: left; display: block; margin: 0 0 1% 1%; width: 19%; text-align: center; text-decoration: none!important;}
-    .image-gallery a span {display: block; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; padding: 3px 0;}
-    .image-gallery a img {width: 100%; display: block;}
-
-    .banner {
-    background-image: url('{{ banner_url }}');
-    background-size: cover;
-    background-position: right 0px bottom {{page.banner-offset}}%;
-    height: 200px;
-    border-radius: 28px 28px 0 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 10px;
-    position: relative;
-
-    }
-
-    .banner::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background-color: #1f1f2971;
-        border-radius: 28px 28px 0 0;
-    }
-
-
-    .banner-text {
-    text-align: center;
-    text-shadow:
-        0 0 16px #00000063,
-        0px 2px 2px #0000005d;
-    position: relative;
-    z-index: 2;
-    [data-theme="light"] & {
-        color: #dce0e8;
-    }
-    [data-theme="dark"] & {
-        color: cdd6f4;
-    }
-    }
-
-    .banner-text h1 {
-        margin-bottom: 0px;
-        margin-top: 20px;
-    }
-
-    .banner-text p {
-        margin-top: 0;
-    }
-
-    @media (max-width: 767px) {
-    .banner {
-        height: 200px;
-    }
+    .album-title {
+        font-family: "Lora", Georgia, serif;
+        font-weight: 400;
+        font-size: 1.5rem;
+        margin: 0 0 .5rem;
+        padding-left: 4px;
     }
 
     .pig-figure {
@@ -81,20 +21,12 @@ layout: page-grid
             background-color: var(--ctp-surface0, #202029);
         }
     }
+
     /* no zoom on hover */
     .pig-figure img:hover { transform: none !important; }
-
-    /* album title: regular weight */
-    .banner-text h1 { font-weight: 400; }
-    
 </style>
 
-<div class="banner">
-    <div class="banner-text">
-        <h1>{{ page.title }}</h1>
-        <p><span class="date"><strong>{% if page.developer %}{{page.developer}} {% endif %}</strong></span> </p>
-    </div>
-</div>
+<h1 class="album-title">{{ page.title }}</h1>
 
 <div class="pig-wrapper">
     <div id="pig"></div>

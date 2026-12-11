@@ -98,9 +98,9 @@
   .nav-link:hover,
   .navbar-brand:hover {
     background-image: radial-gradient(
-      circle 35px at var(--mx, 50%) var(--my, 50%),
-      rgba($primary, .55),
-      rgba($primary, .15) 60%,
+      circle 30px at var(--mx, 50%) var(--my, 50%),
+      rgba($primary, .1),
+      rgba($primary, .1) 60%,
       transparent 100%
     );
   }
