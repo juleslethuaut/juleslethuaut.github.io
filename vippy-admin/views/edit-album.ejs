@@ -6,6 +6,14 @@
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/dark.css">
         <link rel="stylesheet" href="/assets/css/edit-album.css">
+        <style>
+            /* crop previews, sliders and banner controls are no longer used */
+            .preview-section { display: none; }
+            .action-btn.banner,
+            .selection-badge.banner-badge { display: none !important; }
+            .image-item.selected-banner:not(.selected-card)::after { display: none; }
+            .image-item.selected-banner.selected-card::after { border-color: var(--accent); }
+        </style>
 </head>
 
 <body>
@@ -72,14 +80,14 @@
                     <div class="card">
                         <div class="card-header collapsed" data-bs-toggle="collapse" data-bs-target="#previewCollapse">
                             <h6 class="mb-0"><i class="bi bi-layout-three-columns me-2"
-                                    style="color: var(--success);"></i>Card & Banner</h6>
+                                    style="color: var(--success);"></i>Cover image</h6>
                             <i class="bi bi-chevron-down collapse-icon"></i>
                         </div>
                         <div id="previewCollapse" class="collapse">
                             <div class="card-body">
                                 <!-- Combined Preview restored -->
                                 <div class="preview-section mb-4">
-                                    <div class="preview-label">Card & Banner Preview</div>
+                                    <div class="preview-label">Cover image preview</div>
                                     <div class="combined-preview">
                                         <div class="card-preview-main" id="cardPreviewMain">
                                             <% const cardImg=album.images[album.cardImage]; const cardContainerAR=480 /
@@ -111,7 +119,7 @@
                                 </div>
 
                                 <div class="preview-section mb-3">
-                                    <div class="preview-label">Card Controls (Image #<span id="cardImageNum">
+                                    <div class="preview-label">Cover image controls (Image #<span id="cardImageNum">
                                             <%= album.cardImage %>
                                         </span>)</div>
                                     <div class="mt-2">
@@ -163,10 +171,10 @@
                                             value="<%= album.bannerZoom || 100 %>">
                                     </div>
                                 </div>
-
+                                <p class="small text-secondary mb-3">Choose the cover with the card icon on a photo below, then save here.</p>
                                 <div id="previewAlertContainer"></div>
                                 <button id="savePreviewBtn" class="btn btn-primary w-100">
-                                    <i class="bi bi-check-lg me-1"></i> Save Card & Banner
+                                    <i class="bi bi-check-lg me-1"></i> Save cover image
                                 </button>
                             </div>
                         </div>
@@ -201,7 +209,7 @@
 
                                     <div class="mt-3 p-3 border border-secondary rounded bg-dark bg-opacity-50">
                                         <div class="form-check form-switch mb-3">
-                                            <input class="form-check-input" type="checkbox" id="compressToggle" checked>
+                                            <input class="form-check-input" type="checkbox" id="compressToggle">
                                             <label class="form-check-label fw-bold small text-primary"
                                                 for="compressToggle">
                                                 Squoosh Compression (WASM)
@@ -340,7 +348,7 @@
                                                             <div class="top-actions">
                                                                 <button class="action-btn"
                                                                     data-action="setAsCard" data-btn-index="<%= index %>"
-                                                                    title="Set as Card Image">
+                                                                    title="Set as Cover image">
                                                                     <i class="bi bi-card-image"></i>
                                                                 </button>
                                                                 <button class="action-btn banner"
@@ -620,6 +628,7 @@
                         progressBar.style.width = '100%';
                         uploadStatus.textContent = 'Upload complete!';
                         showAlert('success', 'Images uploaded successfully!');
+                        setTimeout(() => location.reload(), 1200);
                         } else {
                         throw new Error(data.error);
                     }

@@ -27,6 +27,10 @@
             color: var(--text-secondary);
             font-size: 0.85rem;
         }
+        
+        .album-hidden .card-img-top { 
+            opacity: 0.35; 
+        }
     </style>
 </head>
 <body>
@@ -92,7 +96,7 @@
         <% } else { %>
             <div class="album-grid">
                 <% albums.forEach(function(album) { %>
-                    <div class="card h-100">
+                    <div class="card h-100<%= album.hidden ? ' album-hidden' : '' %>">
                         <% if (album.images.length > 0) { %>
                             <img src="<%= album.images[album.cardImage]?.thumb || album.images[0]?.thumb %>" 
                                  class="card-img-top" 
@@ -105,6 +109,7 @@
                         <% } %>
                         <div class="card-body d-flex flex-column">
                             <h5 class="card-title h6 mb-1"><%= album.title %></h5>
+                            <% if (album.hidden) { %><span class="badge bg-secondary mb-2 align-self-start">Hidden</span><% } %>
                             <p class="small text-secondary mb-3"><%= album.developer || 'No developer' %></p>
                             
                             <div class="d-flex gap-3 mb-4">
@@ -120,6 +125,9 @@
                                 <a href="/vippy/vp/edit/<%= album.slug %>" class="btn btn-primary btn-sm flex-grow-1 border-0">
                                     <i class="bi bi-pencil me-1"></i> Edit
                                 </a>
+                                <button class="btn btn-outline-secondary btn-sm" onclick="toggleHidden('<%= album.slug %>')" title="<%= album.hidden ? 'Show on site' : 'Hide from site' %>">
+                                    <i class="bi <%= album.hidden ? 'bi-eye' : 'bi-eye-slash' %>"></i>
+                                </button>
                                 <button class="btn btn-outline-danger btn-sm" onclick="deleteAlbum('<%= album.slug %>', '<%= album.title %>')">
                                     <i class="bi bi-trash"></i>
                                 </button>
@@ -162,6 +170,20 @@
             document.getElementById('deleteAlbumName').textContent = title;
             deleteModal.show();
         }
+
+
+        async function toggleHidden(slug) {
+            try {
+                const res = await fetch(`/vippy/vp/toggle-hidden/${slug}`, { method: 'POST' });
+                const data = await res.json();
+                if (data.success) window.location.reload();
+                else alert('Error: ' + (data.error || 'Unknown error'));
+            } catch (e) {
+                alert('Error updating album');
+            }
+        }
+
+        
 
         document.getElementById('confirmDeleteBtn').addEventListener('click', async () => {
             if (!albumToDelete) return;

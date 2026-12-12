@@ -306,6 +306,7 @@ async function getAlbums() {
                 developer: frontMatter.developer || '',
                 date: frontMatter.date || '',
                 tags,
+                hidden: frontMatter.published === false,
                 cardImage: parseInt(frontMatter['card-image']) || 0,
                 cardOffset: parseInt(frontMatter['card-offset']) || 50,
                 cardOffsetX: parseInt(frontMatter['card-offset-x']) || 50,
@@ -379,6 +380,7 @@ function generatePostMarkdown(data) {
         'banner-offset-x': data.bannerOffsetX || 50,
         'banner-zoom': data.bannerZoom || 100
     };
+    if (data.hidden) frontMatter.published = false;
     return matter.stringify('', frontMatter);
 }
 
@@ -942,6 +944,7 @@ app.post('/vippy/vp/update/:slug', async (req, res) => {
             date: newDate,
             tags: parsedTags,
             slug: album.slug,
+            hidden: album.hidden,
             cardImage: cardImage !== undefined ? parseInt(cardImage) : album.cardImage,
             cardOffset: cardOffset !== undefined ? parseInt(cardOffset) : album.cardOffset,
             cardOffsetX: cardOffsetX !== undefined ? parseInt(cardOffsetX) : album.cardOffsetX,
@@ -956,6 +959,25 @@ app.post('/vippy/vp/update/:slug', async (req, res) => {
         res.json({ success: true, message: 'Album updated' });
     } catch (err) {
         console.error('Error updating album:', err);
+        res.status(500).json({ error: err.message });
+    }
+});
+
+app.post('/vippy/vp/toggle-hidden/:slug', async (req, res) => {
+    try {
+        const album = await getAlbum(req.params.slug);
+        if (!album) return res.status(404).json({ error: 'Album not found' });
+        const postPath = path.join(POSTS_DIR, album.postFile);
+        const postContent = generatePostMarkdown({
+            title: album.title, description: album.description, developer: album.developer,
+            date: album.date, tags: album.tags, slug: album.slug, hidden: !album.hidden,
+            cardImage: album.cardImage, cardOffset: album.cardOffset, cardOffsetX: album.cardOffsetX, cardZoom: album.cardZoom,
+            bannerImage: album.bannerImage, bannerOffset: album.bannerOffset, bannerOffsetX: album.bannerOffsetX, bannerZoom: album.bannerZoom
+        });
+        await fs.writeFile(postPath, postContent);
+        res.json({ success: true, hidden: !album.hidden });
+    } catch (err) {
+        console.error('Error toggling album visibility:', err);
         res.status(500).json({ error: err.message });
     }
 });
@@ -1009,6 +1031,7 @@ app.post('/vippy/vp/add-images/:slug', upload.array('images', 100), async (req, 
     }
 });
 
+
 app.post('/vippy/vp/delete-image/:slug/:index', async (req, res) => {
     try {
         const album = await getAlbum(req.params.slug);
@@ -1041,7 +1064,7 @@ app.post('/vippy/vp/delete-image/:slug/:index', async (req, res) => {
         const postPath = path.join(POSTS_DIR, album.postFile);
         const postContent = generatePostMarkdown({
             title: album.title, description: album.description, developer: album.developer,
-            date: album.date, tags: album.tags, slug: album.slug, cardImage: newCardImage,
+            date: album.date, tags: album.tags, slug: album.slug, hidden: album.hidden, cardImage: newCardImage,
             cardOffset: album.cardOffset, cardOffsetX: album.cardOffsetX, cardZoom: album.cardZoom,
             bannerImage: newBannerImage, bannerOffset: album.bannerOffset, bannerOffsetX: album.bannerOffsetX, bannerZoom: album.bannerZoom
         });
@@ -1121,7 +1144,7 @@ app.post('/vippy/vp/reorder-images/:slug', async (req, res) => {
         const postPath = path.join(POSTS_DIR, album.postFile);
         const postContent = generatePostMarkdown({
             title: album.title, description: album.description, developer: album.developer,
-            date: album.date, tags: album.tags, slug: album.slug, cardImage: newCardImage,
+            date: album.date, tags: album.tags, slug: album.slug, hidden: album.hidden, cardImage: newCardImage,
             cardOffset: album.cardOffset, cardOffsetX: album.cardOffsetX, cardZoom: album.cardZoom,
             bannerImage: newBannerImage, bannerOffset: album.bannerOffset, bannerOffsetX: album.bannerOffsetX, bannerZoom: album.bannerZoom
         });
