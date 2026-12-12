@@ -70,29 +70,37 @@ layout: page-grid
     }
     }).enable();
 
-    // Initialize Fancybox for photography
-    setTimeout(function() {
-        var links = document.querySelectorAll('.vp-photo-link');
-        links.forEach(function(link) {
-            link.setAttribute('data-fancybox', 'vp-gallery');
+    // Lightbox: handle clicks for any photo, including ones drawn later while scrolling
+    document.getElementById('pig').addEventListener('click', function (e) {
+        var a = e.target.closest('a.vp-photo-link');
+        if (!a) return;
+        e.preventDefault();
+
+        var index = imageData.findIndex(function (img) {
+            return a.href === new URL(img.imageFull, location.href).href;
         });
 
-        Fancybox.bind('[data-fancybox="vp-gallery"]', {
-            Toolbar: {
-                display: {
-                    left: [],
-                    middle: [],
-                    right: ["close"]
-                }
-            },
-            Images: {
-                zoom: true
-            },
-            Carousel: {
-                infinite: false,
-                Dots: false
-            },
-            caption: false
-        });
-    }, 500);
+        // Thumbnail strip: same height for all, width follows each photo's aspect ratio
+        var THUMB_H = 72; // strip height in px, change to taste
+        var thumbStyle = document.createElement('style');
+        thumbStyle.textContent = imageData.map(function (img, i) {
+            return '.f-thumbs__slide:nth-child(' + (i + 1) + '){--f-thumb-width:' +
+                   Math.round(THUMB_H * img.aspectRatio) + 'px}';
+        }).join('\n');
+        document.head.appendChild(thumbStyle);
+
+        Fancybox.show(
+            imageData.map(function (img) {
+                return { src: img.imageFull, type: 'image', thumbSrc: img.thumbnail };
+            }),
+            {
+                startIndex: Math.max(index, 0),
+                Thumbs: { type: 'classic' },
+                Toolbar: { display: { left: [], middle: [], right: ["close"] } },
+                Images: { zoom: true },
+                Carousel: { infinite: false, Dots: false },
+                on: { close: function () { thumbStyle.remove(); } }
+            }
+        );
+    });
 </script>
